@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
@@ -27,10 +28,32 @@ public class MetricQueryController {
     public ApiResponse<List<MetricSample>> latest(
             @PathVariable UUID serverId,
             @RequestParam(defaultValue = "300") int limit,
+            @RequestParam(required = false) String metricName,
+            @RequestParam(required = false) Instant from,
+            @RequestParam(required = false) Instant to,
+            HttpServletRequest request
+    ) {
+        List<MetricSample> samples = (metricName == null || metricName.isBlank()) && from == null && to == null
+                ? metricQueryService.findLatest(serverId, limit)
+                : metricQueryService.findMetrics(serverId, metricName, from, to, limit);
+        return ApiResponse.success(
+                samples,
+                (String) request.getAttribute(RequestIdFilter.HEADER)
+        );
+    }
+
+    @GetMapping("/aggregated")
+    @PreAuthorize("hasAnyRole('ADMIN', 'OPERATOR', 'VIEWER')")
+    public ApiResponse<List<AggregatedMetricPoint>> aggregated(
+            @PathVariable UUID serverId,
+            @RequestParam(required = false) String metricName,
+            @RequestParam(required = false) Instant from,
+            @RequestParam(required = false) Instant to,
+            @RequestParam(defaultValue = "5m") String bucket,
             HttpServletRequest request
     ) {
         return ApiResponse.success(
-                metricQueryService.findLatest(serverId, limit),
+                metricQueryService.aggregateMetrics(serverId, metricName, from, to, bucket),
                 (String) request.getAttribute(RequestIdFilter.HEADER)
         );
     }

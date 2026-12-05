@@ -4,6 +4,8 @@ import com.nexusops.shared.web.ApiResponse;
 import com.nexusops.shared.web.RequestIdFilter;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -41,7 +43,8 @@ public class ServerController {
     ) {
         return success(serverService.register(
                 serverRequest.name(), serverRequest.hostname(),
-                serverRequest.environment(), serverRequest.description()
+                serverRequest.environment(), serverRequest.description(),
+                serverRequest.collectionIntervalSeconds()
         ), request);
     }
 
@@ -54,7 +57,8 @@ public class ServerController {
     ) {
         return success(serverService.update(
                 id, serverRequest.name(), serverRequest.hostname(),
-                serverRequest.environment(), serverRequest.description()
+                serverRequest.environment(), serverRequest.description(),
+                serverRequest.collectionIntervalSeconds()
         ), request);
     }
 
@@ -89,13 +93,15 @@ public class ServerController {
             @NotBlank @Size(max = 120) String name,
             @NotBlank @Size(max = 255) String hostname,
             @NotBlank @Size(max = 80) String environment,
-            @Size(max = 500) String description
+            @Size(max = 500) String description,
+            @Min(5) @Max(3600) Integer collectionIntervalSeconds
     ) {}
 
     public record UpdateServerRequest(
             @NotBlank @Size(max = 120) String name,
             @NotBlank @Size(max = 255) String hostname,
             @NotBlank @Size(max = 80) String environment,
-            @Size(max = 500) String description
+            @Size(max = 500) String description,
+            @Min(5) @Max(3600) Integer collectionIntervalSeconds
     ) {}
 }

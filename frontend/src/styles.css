@@ -41,6 +41,29 @@ button { padding: .7rem 1rem; border: 0; border-radius: 6px; background: #38bdf8
 .metric-card p { color: #94a3b8; font-size: .8rem; margin-bottom: 0; }
 .metric-chart { display: block; width: 100%; height: 90px; margin-top: .75rem; overflow: visible; }
 .metric-chart polyline { fill: none; stroke: #38bdf8; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.metric-band { fill: rgba(56, 189, 248, 0.16); stroke: none; }
+.metric-hover-dot { fill: #7dd3fc; }
+.metric-stats { color: #64748b; font-size: .75rem; margin-top: .5rem; }
+.dashboard-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 1.25rem 0 .75rem; }
+.dashboard-toolbar h3 { margin: 0; }
+.range-controls { display: flex; gap: .4rem; flex-wrap: wrap; }
+.range-button { padding: .4rem .65rem; font-size: .8rem; }
+.range-button.active { background: #38bdf8; color: #082f49; }
+.button-row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.danger-button { background: #7f1d1d; color: #fecaca; }
+.register-wrap { margin: 1rem 0; }
+.server-form { padding: 1rem; border: 1px solid #263554; border-radius: 10px; background: #0b1020; margin-top: .75rem; }
+.server-form h3 { margin: 0; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .75rem; }
+.server-admin-panel { padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid #263554; }
+.credential-banner { margin: 1rem 0; padding: 1rem; border: 1px solid #38bdf8; border-radius: 10px; background: #0b1020; }
+.credential-banner h3 { margin: 0 0 .35rem; color: #7dd3fc; }
+.credential-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: .75rem 0 1rem; }
+.credential-grid dd { font-size: .95rem; word-break: break-all; }
+.status-badge { font-style: normal; font-weight: 700; }
+.status-online { color: #86efac; }
+.status-offline { color: #fca5a5; }
+.status-unknown { color: #fbbf24; }
 .metric-table-wrap { overflow-x: auto; }
 .metric-table { width: 100%; border-collapse: collapse; text-align: left; font-size: .85rem; }
 .metric-table th, .metric-table td { padding: .65rem .5rem; border-bottom: 1px solid #263554; white-space: nowrap; }

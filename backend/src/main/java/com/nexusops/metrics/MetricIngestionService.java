@@ -43,6 +43,11 @@ public class MetricIngestionService {
         credentialRepository.markServerSeen(serverId);
     }
 
+    public int getCollectionIntervalSeconds(String agentId, String credential) {
+        UUID serverId = authenticate(agentId, credential);
+        return credentialRepository.findCollectionIntervalSeconds(serverId);
+    }
+
     @Transactional
     public void ingest(String agentId, String credential, List<MetricSample> samples) {
         UUID serverId = authenticate(agentId, credential);

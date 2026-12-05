@@ -37,8 +37,8 @@ public class MetricIngestionController {
             @RequestHeader(AGENT_CREDENTIAL_HEADER) String credential,
             HttpServletRequest request
     ) {
-        ingestionService.authenticate(agentId, credential);
-        return success(new AgentConfig(30), request);
+        int interval = ingestionService.getCollectionIntervalSeconds(agentId, credential);
+        return success(new AgentConfig(interval), request);
     }
 
     @PostMapping("/metrics")

@@ -20,10 +20,15 @@ clear module boundaries prioritized over premature service decomposition.
 - User registration and login with BCrypt password hashing.
 - Short-lived JWT access tokens and rotating, revocable refresh tokens.
 - Role-based access for administrators, operators, viewers, and agents.
-- Server registration, listing, updates, and decommissioning.
+- Server registration, listing, updates (including per-server collection intervals), and decommissioning.
 - Agent credential generation, rotation, and revocation; credentials are
   stored as hashes.
-- Authenticated agent heartbeats and bounded metric batch ingestion.
+- Authenticated agent heartbeats, dynamic config polling, bounded in-memory
+  buffering during backend outages, and bounded metric batch ingestion.
+- Scheduled server staleness detection (marking stale `ONLINE` servers `OFFLINE`)
+  and bounded-batch metric retention cleanup.
+- Time-range filtering and PostgreSQL `date_bin` metric aggregation (`1m`, `5m`,
+  `15m`, `1h` buckets with avg/min/max).
 - Per-server threshold rules for supported host metrics, with configurable
   comparisons, thresholds, severity, and enabled state.
 - Sample-driven alert evaluation: a breach opens an alert immediately, and the
@@ -33,8 +38,9 @@ clear module boundaries prioritized over premature service decomposition.
 - Docker Compose deployment for the frontend, backend, database, and optional
   monitoring agent.
 
-The dashboard supports authentication, server listing, per-server recent
-metric trends and samples, alert-rule management, and recent open or resolved
+The dashboard supports authentication, server registration/editing/deletion,
+credential rotation/revocation, per-server metric trends across raw and
+aggregated time ranges, alert-rule management, and recent open or resolved
 alerts. Incident grouping, assignment, notifications, and real-time updates
 remain planned.
 
@@ -73,11 +79,11 @@ extension, not part of the current deployment.
 
 ## Roadmap
 
-### In progress: monitoring and telemetry
+### Completed: monitoring and telemetry
 
-- Complete agent configuration and resilient delivery.
-- Expand metric aggregation, retention, and dashboard visualization.
-- Improve agent and ingestion integration test coverage.
+- Per-server agent configuration (`GET /api/v1/agent/config`) with dynamic rescheduling and bounded in-memory delivery buffering.
+- Metric time-range filtering, PostgreSQL `date_bin` aggregation, bounded-batch retention cleanup, server staleness detection, and expanded dashboard/server UI.
+- Backend Testcontainers PostgreSQL, JDK `HttpServer` agent, and Vitest frontend component test coverage.
 
 ### In progress: alerting and incident response
 

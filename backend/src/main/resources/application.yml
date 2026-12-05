@@ -27,8 +27,19 @@ management:
 
 nexusops:
   version: ${NEXUSOPS_VERSION:0.1.0}
+  scheduling:
+    enabled: ${NEXUSOPS_SCHEDULING_ENABLED:true}
   security:
     jwt-secret: ${NEXUSOPS_JWT_SECRET}
     access-token-minutes: ${NEXUSOPS_ACCESS_TOKEN_MINUTES:15}
     refresh-token-days: ${NEXUSOPS_REFRESH_TOKEN_DAYS:30}
+  server:
+    staleness-multiplier: ${NEXUSOPS_SERVER_STALENESS_MULTIPLIER:3}
+    min-stale-seconds: ${NEXUSOPS_SERVER_MIN_STALE_SECONDS:90}
+    staleness-check-ms: ${NEXUSOPS_SERVER_STALENESS_CHECK_MS:30000}
+  metrics:
+    retention-days: ${NEXUSOPS_METRIC_RETENTION_DAYS:30}
+    retention-batch-size: ${NEXUSOPS_METRIC_RETENTION_BATCH_SIZE:10000}
+    retention-max-batches-per-run: ${NEXUSOPS_METRIC_RETENTION_MAX_BATCHES_PER_RUN:20}
+    retention-check-ms: ${NEXUSOPS_METRIC_RETENTION_CHECK_MS:3600000}
 

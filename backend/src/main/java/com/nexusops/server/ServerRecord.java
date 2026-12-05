@@ -11,5 +11,6 @@ public record ServerRecord(
         String description,
         String status,
         String agentId,
-        Instant lastSeenAt
+        Instant lastSeenAt,
+        int collectionIntervalSeconds
 ) {}

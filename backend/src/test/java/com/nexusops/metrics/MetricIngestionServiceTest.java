@@ -73,4 +73,19 @@ class MetricIngestionServiceTest {
 
         assertEquals(HttpStatus.UNAUTHORIZED, exception.getStatusCode());
     }
+
+    @Test
+    void returnsServerCollectionIntervalForAuthenticatedAgent() {
+        UUID serverId = UUID.randomUUID();
+        when(credentialRepository.findActiveServerId(
+                org.mockito.ArgumentMatchers.eq("agent-1"),
+                org.mockito.ArgumentMatchers.anyString()
+        )).thenReturn(java.util.Optional.of(serverId));
+        when(credentialRepository.findCollectionIntervalSeconds(serverId)).thenReturn(15);
+
+        int interval = service.getCollectionIntervalSeconds("agent-1", "nxs_test");
+
+        assertEquals(15, interval);
+        verify(credentialRepository).findCollectionIntervalSeconds(serverId);
+    }
 }

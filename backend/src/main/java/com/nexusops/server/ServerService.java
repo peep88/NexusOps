@@ -16,6 +16,10 @@ import java.util.UUID;
 
 @Service
 public class ServerService {
+    public static final int DEFAULT_COLLECTION_INTERVAL_SECONDS = 30;
+    public static final int MIN_COLLECTION_INTERVAL_SECONDS = 5;
+    public static final int MAX_COLLECTION_INTERVAL_SECONDS = 3600;
+
     private final ServerRepository serverRepository;
     private final AgentCredentialRepository credentialRepository;
     private final SecureRandom secureRandom = new SecureRandom();
@@ -38,12 +42,23 @@ public class ServerService {
     }
 
     public RegisteredServer register(String name, String hostname, String environment, String description) {
+        return register(name, hostname, environment, description, DEFAULT_COLLECTION_INTERVAL_SECONDS);
+    }
+
+    public RegisteredServer register(
+            String name,
+            String hostname,
+            String environment,
+            String description,
+            Integer collectionIntervalSeconds
+    ) {
+        int interval = normalizeInterval(collectionIntervalSeconds, DEFAULT_COLLECTION_INTERVAL_SECONDS);
         UUID serverId = UUID.randomUUID();
         String agentId = "agent-" + UUID.randomUUID();
         String credential = randomCredential();
         ServerRecord server = new ServerRecord(
                 serverId, name.trim(), hostname.trim(), environment.trim(),
-                description == null ? null : description.trim(), "OFFLINE", agentId, null
+                description == null ? null : description.trim(), "OFFLINE", agentId, null, interval
         );
         try {
             serverRepository.insert(server);
@@ -55,10 +70,34 @@ public class ServerService {
     }
 
     public ServerRecord update(UUID id, String name, String hostname, String environment, String description) {
-        get(id);
+        return update(id, name, hostname, environment, description, null);
+    }
+
+    public ServerRecord update(
+            UUID id,
+            String name,
+            String hostname,
+            String environment,
+            String description,
+            Integer collectionIntervalSeconds
+    ) {
+        ServerRecord existing = get(id);
+        int interval = normalizeInterval(collectionIntervalSeconds, existing.collectionIntervalSeconds());
         serverRepository.update(id, name.trim(), hostname.trim(), environment.trim(),
-                description == null ? null : description.trim());
+                description == null ? null : description.trim(), interval);
         return get(id);
+    }
+
+    private int normalizeInterval(Integer value, int fallback) {
+        int interval = value == null ? fallback : value;
+        if (interval < MIN_COLLECTION_INTERVAL_SECONDS || interval > MAX_COLLECTION_INTERVAL_SECONDS) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Collection interval must be between " + MIN_COLLECTION_INTERVAL_SECONDS
+                            + " and " + MAX_COLLECTION_INTERVAL_SECONDS + " seconds"
+            );
+        }
+        return interval;
     }
 
     public void delete(UUID id) {

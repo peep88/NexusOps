@@ -56,4 +56,13 @@ public class AgentCredentialRepository {
                 WHERE id = ?
                 """, serverId);
     }
+
+    public int findCollectionIntervalSeconds(UUID serverId) {
+        Integer interval = jdbcTemplate.query(
+                "SELECT collection_interval_seconds FROM servers WHERE id = ?",
+                rs -> rs.next() ? rs.getInt("collection_interval_seconds") : null,
+                serverId
+        );
+        return interval == null ? 30 : interval;
+    }
 }
